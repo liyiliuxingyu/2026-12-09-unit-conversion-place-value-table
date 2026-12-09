@@ -1,0 +1,6 @@
+.tools/
+.build/
+*.aux
+*.log
+*.xdv
+*.synctex.gz

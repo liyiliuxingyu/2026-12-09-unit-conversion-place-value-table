@@ -1,0 +1,214 @@
+% !TEX program = xelatex
+% 小学单位换算数位表 —— TikZ / A4 纵向
+% 字体：Noto Serif CJK SC（fonts/ 目录）
+\documentclass[a4paper]{article}
+\usepackage[a4paper,margin=0pt,noheadfoot]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\parskip}{0pt}
+
+\setmainfont{NotoSerifCJKsc-Regular.otf}[
+  Path = fonts/ ,
+  BoldFont = NotoSerifCJKsc-SemiBold.otf
+]
+\setCJKmainfont{NotoSerifCJKsc-Regular.otf}[
+  Path = fonts/ ,
+  BoldFont = NotoSerifCJKsc-SemiBold.otf
+]
+
+\tikzset{
+  title/.style   = {font=\fontsize{22pt}{27pt}\selectfont\bfseries, anchor=center, inner sep=0pt},
+  subtitle/.style= {font=\fontsize{8.2pt}{10.5pt}\selectfont, anchor=center, inner sep=0pt},
+  section/.style = {font=\fontsize{12pt}{14.5pt}\selectfont\bfseries, anchor=west, inner sep=0pt},
+  unit/.style    = {font=\fontsize{10pt}{12pt}\selectfont, anchor=center, inner sep=0pt},
+  target/.style  = {font=\fontsize{10pt}{12pt}\selectfont\bfseries, anchor=west, inner sep=0pt},
+  digit/.style   = {font=\fontsize{16.5pt}{19pt}\selectfont, anchor=center, inner sep=0pt},
+  note/.style    = {font=\fontsize{8pt}{10pt}\selectfont, anchor=west, inner sep=0pt},
+  rate/.style    = {font=\fontsize{7.6pt}{9pt}\selectfont, anchor=center, inner sep=0pt},
+  intline/.style = {line width=1.05pt},
+  boxline/.style = {line width=0.6pt, line join=miter},
+  targetarrow/.style = {line width=0.55pt, -{Straight Barb[length=1.5mm,width=1.2mm]}},
+}
+
+% 一组紧贴的方格：#1 中心 x，#2 顶边 y，#3 格数（每格 9mm，方格紧贴）
+\newcommand{\boxgroup}[3]{%
+  \pgfmathsetmacro{\bw}{#3*9.0}%
+  \pgfmathsetmacro{\bx}{#1-0.5*\bw}%
+  \draw[boxline] (\bx,#2) rectangle (\bx+\bw,#2+9.0);%
+  \ifnum#3>1 \draw[boxline] (\bx+9.0,#2) -- (\bx+9.0,#2+9.0);\fi
+  \ifnum#3>2 \draw[boxline] (\bx+18.0,#2) -- (\bx+18.0,#2+9.0);\fi
+  \ifnum#3>3 \draw[boxline] (\bx+27.0,#2) -- (\bx+27.0,#2+9.0);\fi
+}
+
+% 相邻低级单位之间的竖线：#1 x，#2 该行单位中心 y
+\newcommand{\vsep}[2]{\draw[boxline] (#1,#2-3.0) -- (#1,#2+12.0);}
+% 最右端最终换算单位：#1 箭头起点 x，#2 单位中心 y，#3 单位
+\newcommand{\result}[3]{%
+  \draw[targetarrow] (#1,#2) -- ++(4.0,0);%
+  \node[target] at (#1+6.6,#2) {#3};
+}
+% 高级单位整数的长横线：#1 中心 x，#2 单位中心 y
+\newcommand{\intrule}[2]{\draw[intline] (#1-16.5,#2+12.0) -- (51,#2+12.0);}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\useasboundingbox (0,0) rectangle (210,297);
+
+% ================= 页首 =================
+\node[title] at (105,14.5) {小学单位换算数位表};
+\node[subtitle] at (105,22.0) {整数部分写长横线\quad 小数部分按进率占格：10→1格\quad 100→2格\quad 1000→3格\quad 10000→4格};
+
+% 整体微调，使左右页边距均衡
+\begin{scope}[xshift=3.8mm]
+
+% ================= 一、十进制 =================
+\node[section] at (17,30.0) {一、十进制（进率10，每级1格）};
+
+% 元 . 角 | 分 → 元
+\def\yy{39.0}
+\node[unit] at (34,\yy) {元};
+\node[unit] at (60,\yy) {角};
+\node[unit] at (78,\yy) {分};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{69}{\yy}
+\intrule{34}{\yy}
+\boxgroup{60}{\yy+3.0}{1}
+\boxgroup{78}{\yy+3.0}{1}
+\result{90}{\yy}{元}
+
+% 米 . 分米 | 厘米 → 米
+\def\yy{62.0}
+\node[unit] at (34,\yy) {米};
+\node[unit] at (60,\yy) {分米};
+\node[unit] at (78,\yy) {厘米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{69}{\yy}
+\intrule{34}{\yy}
+\boxgroup{60}{\yy+3.0}{1}
+\boxgroup{78}{\yy+3.0}{1}
+\result{90}{\yy}{米}
+
+% 分米 . 厘米 | 毫米 → 分米
+\def\yy{85.0}
+\node[unit] at (34,\yy) {分米};
+\node[unit] at (60,\yy) {厘米};
+\node[unit] at (78,\yy) {毫米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{69}{\yy}
+\intrule{34}{\yy}
+\boxgroup{60}{\yy+3.0}{1}
+\boxgroup{78}{\yy+3.0}{1}
+\result{90}{\yy}{分米}
+
+% ================= 二、百进制 =================
+\node[section] at (17,105.0) {二、百进制（进率100，每级2格）——面积};
+
+% 平方米 . 平方分米 | 平方厘米 → 平方米
+\def\yy{114.0}
+\node[unit] at (34,\yy) {平方米};
+\node[unit] at (65,\yy) {平方分米};
+\node[unit] at (93,\yy) {平方厘米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{79}{\yy}
+\intrule{34}{\yy}
+\boxgroup{65}{\yy+3.0}{2}
+\boxgroup{93}{\yy+3.0}{2}
+\result{110}{\yy}{平方米}
+
+% 平方分米 . 平方厘米 | 平方毫米 → 平方分米
+\def\yy{137.0}
+\node[unit] at (34,\yy) {平方分米};
+\node[unit] at (65,\yy) {平方厘米};
+\node[unit] at (93,\yy) {平方毫米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{79}{\yy}
+\intrule{34}{\yy}
+\boxgroup{65}{\yy+3.0}{2}
+\boxgroup{93}{\yy+3.0}{2}
+\result{110}{\yy}{平方分米}
+
+% 土地面积序列：平方千米 . 公顷 | 平方米；进率100、10000；公顷后4格
+\def\yy{160.0}
+\node[rate] at (51,155.0) {×100};
+\node[rate] at (79,155.0) {×10000};
+\node[unit] at (34,\yy) {平方千米};
+\node[unit] at (65,\yy) {公顷};
+\node[unit] at (103,\yy) {平方米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{79}{\yy}
+\intrule{34}{\yy}
+\boxgroup{65}{\yy+3.0}{2}
+\boxgroup{103}{\yy+3.0}{4}
+\result{133}{\yy}{平方千米}
+\node[note] at (17,177.0) {注：公顷到平方米是特殊进率：1公顷=10000平方米（占4格）；1平方千米=100公顷（公顷占2格）。};
+
+% ================= 三、千进制 =================
+\node[section] at (17,185.5) {三、千进制（进率1000，每级3格）};
+
+% 吨 . 千克 | 克 → 吨（示例：79吨372千克564克 = 79.372564吨）
+\def\yy{194.5}
+\node[unit] at (34,\yy) {吨};
+\node[unit] at (70,\yy) {千克};
+\node[unit] at (108,\yy) {克};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{89}{\yy}
+\intrule{34}{\yy}
+\boxgroup{70}{\yy+3.0}{3}
+\boxgroup{108}{\yy+3.0}{3}
+\node[digit] at (34,\yy+7.5) {79};
+% 示例按“一格一数字”填写：372、564 分别填入各自方格
+\node[digit] at (61,\yy+7.5) {3};
+\node[digit] at (70,\yy+7.5) {7};
+\node[digit] at (79,\yy+7.5) {2};
+\node[digit] at (99,\yy+7.5) {5};
+\node[digit] at (108,\yy+7.5) {6};
+\node[digit] at (117,\yy+7.5) {4};
+\result{130}{\yy}{吨}
+
+% 千米 . 米 | 毫米 → 千米
+\def\yy{217.5}
+\node[unit] at (34,\yy) {千米};
+\node[unit] at (70,\yy) {米};
+\node[unit] at (108,\yy) {毫米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{89}{\yy}
+\intrule{34}{\yy}
+\boxgroup{70}{\yy+3.0}{3}
+\boxgroup{108}{\yy+3.0}{3}
+\result{130}{\yy}{千米}
+
+% 立方米 . 立方分米 | 立方厘米 | 立方毫米 → 立方米
+\def\yy{240.5}
+\node[unit] at (34,\yy) {立方米};
+\node[unit] at (70,\yy) {立方分米};
+\node[unit] at (108,\yy) {立方厘米};
+\node[unit] at (146,\yy) {立方毫米};
+\fill (51,\yy+2.0) circle (0.62);
+\vsep{89}{\yy}
+\vsep{127}{\yy}
+\intrule{34}{\yy}
+\boxgroup{70}{\yy+3.0}{3}
+\boxgroup{108}{\yy+3.0}{3}
+\boxgroup{146}{\yy+3.0}{3}
+\result{168}{\yy}{立方米}
+
+% 升 . 毫升 → 升
+\def\yy{263.5}
+\node[unit] at (34,\yy) {升};
+\node[unit] at (70,\yy) {毫升};
+\fill (51,\yy+2.0) circle (0.62);
+\intrule{34}{\yy}
+\boxgroup{70}{\yy+3.0}{3}
+\result{92}{\yy}{升}
+\node[note] at (17,281.5) {附注：1升=1立方分米，1毫升=1立方厘米。};
+
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
